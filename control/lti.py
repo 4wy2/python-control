@@ -352,6 +352,15 @@ def poles(sys):
     --------
     zeros, StateSpace.poles, TransferFunction.poles
 
+    Examples
+    --------
+    Find the poles of the transfer function :math:`(s + 2)/(s^2 + 4s + 3)`:
+
+    >>> s = ct.tf('s')
+    >>> sys = (s + 2) / (s**2 + 4*s + 3)
+    >>> np.allclose(np.sort(ct.poles(sys)), [-3., -1.])
+    True
+
     """
 
     return sys.poles()
@@ -374,6 +383,15 @@ def zeros(sys):
     See Also
     --------
     poles, StateSpace.zeros, TransferFunction.zeros
+
+    Examples
+    --------
+    Find the zeros of the transfer function :math:`(s + 2)/(s^2 + 4s + 3)`:
+
+    >>> s = ct.tf('s')
+    >>> sys = (s + 2) / (s**2 + 4*s + 3)
+    >>> np.allclose(np.sort(ct.zeros(sys)), [-2.])
+    True
 
     """
 
